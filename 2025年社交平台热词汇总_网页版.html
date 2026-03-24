@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a0a0f">
+<meta property="og:title" content="2025年社交平台热词年度汇总">
+<meta property="og:description" content="小红书·微博·抖音 15个年度热词深度解析，含真实案例与来源链接">
+<title>2025年社交平台热词年度汇总</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --card: #0d0d1a;
+    --border: rgba(255,255,255,.07);
+    --text: rgba(255,255,255,.85);
+    --muted: rgba(255,255,255,.4);
+    --dim: rgba(255,255,255,.2);
+    --accent: #a78bfa;
+    --red: #ff2442;
+    --orange: #ff6600;
+    --purple: #a78bfa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ═══════════════════════════
+     顶部导航
+  ═══════════════════════════ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(10,10,20,.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+  .nav-logo {
+    font-size: 13px; font-weight: 900;
+    letter-spacing: 2px; color: var(--accent);
+    white-space: nowrap;
+  }
+  .nav-actions { display: flex; gap: 8px; align-items: center; }
+  .nav-share-btn {
+    background: linear-gradient(135deg,#7c3aed,#a78bfa);
+    border: none; color: #fff;
+    padding: 7px 16px; border-radius: 18px;
+    font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .nav-menu-btn {
+    background: rgba(255,255,255,.06);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    font-size: 16px; cursor: pointer;
+    display: none; align-items: center; justify-content: center;
+  }
+
+  /* 抽屉导航（手机用） */
+  .drawer-overlay {
+    display: none; position: fixed;
+    inset: 0; background: rgba(0,0,0,.6);
+    z-index: 1000;
+  }
+  .drawer-overlay.open { display: block; }
+  .drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 240px;
+    background: #12121e;
+    border-left: 1px solid var(--border);
+    z-index: 1001;
+    transform: translateX(100%);
+    transition: transform .3s ease;
+    padding: 60px 24px 40px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer a {
+    color: var(--muted); text-decoration: none;
+    font-size: 15px; padding: 12px 16px;
+    border-radius: 10px;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .drawer a:hover, .drawer a.active {
+    background: rgba(167,139,250,.1);
+    color: var(--accent);
+  }
+  .drawer-close {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none;
+    color: var(--muted); font-size: 20px; cursor: pointer;
+  }
+
+  /* PC导航链接 */
+  .nav-links {
+    display: flex; gap: 28px;
+  }
+  .nav-links a {
+    font-size: 13px; color: var(--muted);
+    text-decoration: none; cursor: pointer;
+    transition: color .2s; white-space: nowrap;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  /* ═══════════════════════════
+     主容器
+  ═══════════════════════════ */
+  .main { padding-top: 54px; }
+
+  /* ═══════════════════════════
+     封面 HERO
+  ═══════════════════════════ */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    padding: 40px 24px 60px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 80% 20%, rgba(124,58,237,.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 20% 80%, rgba(255,36,66,.12) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 50% 50%, rgba(10,10,20,1) 40%, transparent 100%);
+    z-index: 0;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; color: var(--accent);
+    border: 1px solid rgba(167,139,250,.35);
+    padding: 5px 14px; border-radius: 20px;
+    display: inline-block; margin-bottom: 24px;
+  }
+  .hero-title {
+    font-size: clamp(40px, 8vw, 80px);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -1px;
+    background: linear-gradient(140deg, #fff 40%, #a78bfa 80%, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 18px;
+  }
+  .hero-sub {
+    font-size: clamp(14px, 2.5vw, 17px);
+    color: var(--muted); font-weight: 300;
+    margin-bottom: 36px; line-height: 1.6;
+  }
+  .platform-badges {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 40px;
+  }
+  .badge {
+    padding: 7px 18px; border-radius: 24px;
+    font-size: 13px; font-weight: 700;
+  }
+  .badge-xhs { background: rgba(255,36,66,.15); color: #ff2442; border: 1px solid rgba(255,36,66,.3); }
+  .badge-wb  { background: rgba(255,102,0,.15);  color: #ff6600; border: 1px solid rgba(255,102,0,.3); }
+  .badge-dy  { background: rgba(167,139,250,.15); color: #a78bfa; border: 1px solid rgba(167,139,250,.3); }
+
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 32px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .stat-num { font-size: 32px; font-weight: 900; color: var(--accent); }
+  .stat-label { font-size: 11px; color: var(--dim); margin-top: 2px; letter-spacing: 1px; }
+
+  .hero-scroll {
+    position: absolute; bottom: 28px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    gap: 6px; z-index: 1; animation: float 2s ease-in-out infinite;
+  }
+  .hero-scroll span { font-size: 10px; letter-spacing: 2px; color: var(--dim); }
+  .scroll-arrow { color: var(--dim); font-size: 20px; }
+  @keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ═══════════════════════════
+     数据概览 Section
+  ═══════════════════════════ */
+  .section {
+    padding: 64px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 900; margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .section-desc {
+    font-size: 14px; color: var(--muted); margin-bottom: 40px;
+  }
+
+  /* 分割条 */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    margin: 0 24px;
+  }
+
+  /* KPI 网格 */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    position: relative; overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .kpi-card:hover {
+    border-color: rgba(167,139,250,.3);
+    transform: translateY(-2px);
+  }
+  .kpi-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: var(--bar, linear-gradient(90deg,#7c3aed,#a78bfa));
+  }
+  .kpi-platform { font-size: 11px; letter-spacing: 2px; color: var(--muted); margin-bottom: 10px; }
+  .kpi-num {
+    font-size: clamp(28px, 4vw, 44px); font-weight: 900;
+    line-height: 1; margin-bottom: 6px;
+    background: var(--bar, linear-gradient(135deg,#a78bfa,#7c3aed));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .kpi-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+  .bar-list { display: flex; flex-direction: column; gap: 8px; }
+  .bar-item { display: flex; align-items: center; gap: 8px; }
+  .bar-name { font-size: 11px; color: var(--muted); width: 60px; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 5px; background: rgba(255,255,255,.05); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; background: var(--bar-c, #a78bfa); transition: width 1s ease; }
+  .bar-pct { font-size: 11px; color: var(--dim); width: 28px; text-align: right; }
+
+  /* ═══════════════════════════
+     平台标题栏
+  ═══════════════════════════ */
+  .platform-header {
+    padding: 40px 24px 0;
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .platform-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 12px; display: inline-block;
+  }
+  .platform-title {
+    font-size: clamp(30px, 5vw, 44px); font-weight: 900;
+    line-height: 1.1;
+  }
+  .platform-bg-text {
+    font-size: clamp(60px, 12vw, 120px); font-weight: 900;
+    opacity: .04; letter-spacing: -4px; line-height: 1;
+    user-select: none;
+  }
+
+  /* ═══════════════════════════
+     热词卡片网格
+  ═══════════════════════════ */
+  .words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    padding: 24px 24px 48px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .words-grid .featured {
+    grid-column: 1 / -1;
+  }
+
+  .word-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative; overflow: hidden;
+    transition: all .25s;
+  }
+  .word-card:hover {
+    background: rgba(255,255,255,.055);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(0,0,0,.45);
+  }
+  .card-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--c, #a78bfa);
+    box-shadow: 0 0 12px var(--c, #a78bfa);
+    margin-bottom: 14px;
+  }
+  .card-name {
+    font-size: clamp(20px, 3vw, 26px); font-weight: 900;
+    margin-bottom: 8px; letter-spacing: -.3px;
+    line-height: 1.2;
+  }
+  .card-tag {
+    display: inline-block; font-size: 11px;
+    padding: 3px 10px; border-radius: 10px;
+    margin-bottom: 12px;
+    background: var(--tag-bg, rgba(167,139,250,.12));
+    color: var(--tag-c, #a78bfa);
+  }
+  .card-desc {
+    font-size: 13px; line-height: 1.7;
+    color: rgba(255,255,255,.58); margin-bottom: 12px;
+  }
+  .card-story {
+    font-size: 12px; line-height: 1.65;
+    color: rgba(255,255,255,.32);
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.05);
+    margin-bottom: 10px;
+  }
+  .card-story strong { color: rgba(255,255,255,.55); }
+  .data-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(167,139,250,.1);
+    border: 1px solid rgba(167,139,250,.18);
+    border-radius: 8px; padding: 4px 10px;
+    font-size: 11px; color: var(--c, #a78bfa);
+    margin-bottom: 12px;
+  }
+
+  /* 案例块 */
+  .case-block {
+    margin-top: 10px; padding: 10px 12px;
+    background: rgba(255,255,255,.035);
+    border-radius: 8px;
+    border-left: 2px solid var(--c, #a78bfa);
+  }
+  .case-label {
+    font-size: 9px; letter-spacing: 2px;
+    color: var(--dim); margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+  .case-text {
+    font-size: 11.5px; color: rgba(255,255,255,.5);
+    line-height: 1.6; margin-bottom: 7px;
+  }
+  .case-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; color: var(--c, #a78bfa);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+    word-break: break-all; line-height: 1.5;
+  }
+  .case-link:hover { border-bottom-color: var(--c, #a78bfa); }
+  .case-link::before { content: '🔗'; font-size: 9px; }
+
+  /* 特色卡片（横向布局） */
+  .featured-inner {
+    display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;
+  }
+  .featured-inner .main-content { flex: 1; min-width: 200px; }
+  .featured-stat {
+    text-align: center;
+    padding: 16px 24px;
+    background: var(--stat-bg, rgba(167,139,250,.08));
+    border-radius: 12px;
+    border: 1px solid var(--stat-border, rgba(167,139,250,.18));
+    flex-shrink: 0;
+  }
+  .featured-stat-num {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900; color: var(--c, #a78bfa); line-height: 1;
+  }
+  .featured-stat-sub {
+    font-size: 10px; color: var(--dim); margin-top: 4px;
+  }
+
+  /* ═══════════════════════════
+     趋势总结
+  ═══════════════════════════ */
+  .trends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .trend-card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px 20px;
+    position: relative; overflow: hidden;
+    transition: all .25s;
+  }
+  .trend-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,.13);
+    box-shadow: 0 20px 56px rgba(0,0,0,.5);
+  }
+  .tc-num {
+    position: absolute; top: 14px; right: 16px;
+    font-size: 44px; font-weight: 900;
+    opacity: .055; letter-spacing: -2px; line-height: 1;
+  }
+  .tc-icon { font-size: 28px; margin-bottom: 12px; }
+  .tc-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .tc-kws { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .tc-kw {
+    font-size: 10px; padding: 2px 8px; border-radius: 6px;
+    background: rgba(255,255,255,.06); color: var(--muted);
+  }
+  .tc-desc { font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+
+  /* ═══════════════════════════
+     页脚
+  ═══════════════════════════ */
+  .footer {
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 16px;
+    justify-content: space-between; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-left { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .footer-right { font-size: 12px; color: var(--dim); }
+
+  /* 分享 Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(30,30,50,.96); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 24px;
+    font-size: 13px; color: #fff; opacity: 0;
+    transition: all .3s; z-index: 9999; white-space: nowrap;
+    backdrop-filter: blur(12px);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* 回顶按钮 */
+  .back-top {
+    position: fixed; bottom: 24px; right: 20px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg,#7c3aed,#a78bfa);
+    border: none; color: #fff;
+    font-size: 18px; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(124,58,237,.45);
+    transition: all .2s; z-index: 900;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+  }
+  .back-top.visible { opacity: 1; pointer-events: all; }
+  .back-top:hover { transform: translateY(-2px); }
+
+  /* ═══════════════════════════
+     响应式断点
+  ═══════════════════════════ */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-menu-btn { display: flex; }
+
+    .kpi-grid { grid-template-columns: 1fr; }
+    .kpi-num { font-size: 36px; }
+
+    .words-grid { grid-template-columns: 1fr; padding: 16px 16px 40px; }
+    .words-grid .featured { grid-column: 1; }
+    .featured-inner { flex-direction: column; }
+    .featured-stat { width: 100%; padding: 14px; }
+    .featured-stat-num { font-size: 36px; }
+
+    .hero { padding: 40px 20px 80px; }
+    .hero-title { font-size: 42px; }
+    .hero-stats { gap: 20px; }
+
+    .platform-header { flex-direction: column; align-items: flex-start; padding: 32px 20px 0; }
+    .platform-bg-text { display: none; }
+
+    .section { padding: 48px 20px; }
+    .trends-grid { grid-template-columns: 1fr; }
+
+    .nav-share-btn span { display: none; }
+    .nav-share-btn { padding: 7px 12px; }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .words-grid { grid-template-columns: repeat(2, 1fr); }
+    .trends-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1025px) {
+    .nav { padding: 0 48px; }
+    .nav-menu-btn { display: none; }
+    .hero { padding: 80px 48px 80px; min-height: 100svh; }
+    .section { padding: 80px 48px; }
+    .words-grid { padding: 24px 48px 56px; }
+    .platform-header { padding: 48px 48px 0; }
+  }
+
+  @media print {
+    .nav, .back-top, .toast { display: none !important; }
+    .main { padding-top: 0; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="nav">
+  <div class="nav-logo">SOCIAL TRENDS 2025</div>
+  <div class="nav-links">
+    <a onclick="scrollToSection('overview')">数据概览</a>
+    <a onclick="scrollToSection('xhs')">小红书</a>
+    <a onclick="scrollToSection('wb')">微博</a>
+    <a onclick="scrollToSection('dy')">抖音</a>
+    <a onclick="scrollToSection('trends')">趋势</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-share-btn" onclick="sharePage()">
+      📤 <span>分享</span>
+    </button>
+    <button class="nav-menu-btn" onclick="openDrawer()">☰</button>
+  </div>
+</nav>
+
+<!-- 手机抽屉 -->
+<div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  <a onclick="scrollToSection('hero');closeDrawer()">🏠 首页</a>
+  <a onclick="scrollToSection('overview');closeDrawer()">📊 数据概览</a>
+  <a onclick="scrollToSection('xhs');closeDrawer()">📕 小红书</a>
+  <a onclick="scrollToSection('wb');closeDrawer()">🔴 微博</a>
+  <a onclick="scrollToSection('dy');closeDrawer()">⚫ 抖音</a>
+  <a onclick="scrollToSection('trends');closeDrawer()">🔮 趋势洞察</a>
+</div>
+
+<div class="main">
+
+  <!-- ══ HERO 封面 ══ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">ANNUAL REPORT · 2025</div>
+      <h1 class="hero-title">主流社交<br>平台热词<br>年度汇总</h1>
+      <p class="hero-sub">小红书 · 微博 · 抖音<br>15个年度热词深度解析，含真实案例与数据来源</p>
+      <div class="platform-badges">
+        <span class="badge badge-xhs">📕 小红书</span>
+        <span class="badge badge-wb">🔴 微博</span>
+        <span class="badge badge-dy">⚫ 抖音</span>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">年度热词</div>
+        </div>
+        <div>
+          <div class="stat-num">3</div>
+          <div class="stat-label">主流平台</div>
+        </div>
+        <div>
+          <div class="stat-num">6</div>
+          <div class="stat-label">趋势分类</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>SCROLL</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ 数据概览 ══ -->
+  <section class="section" id="overview">
+    <div class="section-label">DATA OVERVIEW</div>
+    <h2 class="section-title">2025年度热词数据概览</h2>
+    <p class="section-desc">数据来源：《咬文嚼字》/ 微博年度报告 / 各平台公开数据</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card" style="--bar:linear-gradient(90deg,#ff2442,#ff6b88)">
+        <div class="kpi-platform">📕 小红书</div>
+        <div class="kpi-num" style="--bar:linear-gradient(135deg,#ff6b88,#ff2442)">100<span style="font-size:.5em;font-weight:400">亿+</span></div>
+        <div class="kpi-desc">谷子话题累计浏览量</div>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-name">活人感</div>
+            <div class="bar-track"><div class="bar-fill" style="--bar-c:#ff2442;width:87%"></div></div>
+            <div class="bar-pct">87%</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">赛博对账</div>
+            <div class="bar-track"><div class="bar-fill" style="--bar-c:#ff2442;width:73%"></div></div>
+            <div class="bar-pct">73%</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">数字游民</div>
+            <div class="bar-track"><div class="bar-fill" style="--bar-c:#ff2442;width:60%"></div></div>
+            <div class="bar-pct">60%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card" style="--bar:linear-gradient(90deg,#ff6600,#ffaa44)">
+        <div class="kpi-platform">🔴 微博</div>
+        <div class="kpi-num" style="--bar:linear-gradient(135deg,#ffaa44,#ff6600)">1.5<span style="font-size:.5em;font-weight:400">亿</span></div>
+        <div class="kpi-desc">"赛博"年度关键词博文提及量</div>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-name">赛博</div>
+            <div class="bar-track"><div class="bar-fill" style="--bar-c:#ff6600;width:100%"></div></div>
+            <div class="bar-pct">100%</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">活人感</div>
+            <div class="bar-track"><div class="bar-fill" style="--bar-c:#ff6600;width:68%"></div></div>
+            <div class="bar-pct">68%</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">韧性</div>
+            <div class="bar-track"><div class="bar-fill" style="--bar-c:#ff6600;width:52%"></div></div>
+            <div class="bar-pct">52%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card" style="--bar:linear-gradient(90deg,#7c3aed,#a78bfa)">
+        <div class="kpi-platform">⚫ 抖音</div>
+        <div class="kpi-num" style="--bar:linear-gradient(135deg,#a78bfa,#7c3aed)">800<span style="font-size:.5em;font-weight:400">亿</span></div>
+        <div class="kpi-desc">"千百次练习"相关视频播放量</div>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-name">千百次练习</div>
+            <div class="bar-track"><div class="bar-fill" style="--bar-c:#a78bfa;width:100%"></div></div>
+            <div class="bar-pct">100%</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">DeepSeek</div>
+            <div class="bar-track"><div class="bar-fill" style="--bar-c:#a78bfa;width:63%"></div></div>
+            <div class="bar-pct">63%</div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-name">情绪价值</div>
+            <div class="bar-track"><div class="bar-fill" style="--bar-c:#a78bfa;width:50%"></div></div>
+            <div class="bar-pct">50%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ 小红书 ══ -->
+  <div id="xhs">
+    <div class="platform-header">
+      <div>
+        <div class="platform-tag" style="background:rgba(255,36,66,.12);color:#ff2442;">📕 XIAOHONGSHU</div>
+        <div class="platform-title">小红书<br>年度热词</div>
+      </div>
+      <div class="platform-bg-text" style="color:#ff2442;">XHS</div>
+    </div>
+
+    <div class="words-grid">
+      <!-- 活人感 -->
+      <div class="word-card" style="--c:#ff2442;--tag-bg:rgba(255,36,66,.1);--tag-c:#ff6b88;">
+        <div class="card-dot"></div>
+        <div class="card-name">活人感</div>
+        <div class="card-tag">真实性 · 人性化</div>
+        <div class="card-desc">真实不做作的人性化特质，用户对过度商业化、AI生成内容的集体反思。</div>
+        <div class="card-story"><strong>来源：</strong>2025年AI内容爆发，用户对真实生活分享的渴望催生此词，小红书相关笔记同比增长87%。</div>
+        <div class="data-chip">📈 增长 87%</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">小红书REDGALA春天开幕式以"活人感"社区文化为创意核心，明星素颜互动掀热议；澎湃新闻报道小红书正成为新文艺"共鸣场"。</div>
+          <a class="case-link" href="https://www.thepaper.cn/newsDetail_forward_31849760" target="_blank">澎湃｜活人感小红书，正在成为新文艺"共鸣场"</a>
+        </div>
+      </div>
+
+      <!-- 谷子 -->
+      <div class="word-card" style="--c:#ff7b9c;--tag-bg:rgba(255,123,156,.1);--tag-c:#ff7b9c;">
+        <div class="card-dot"></div>
+        <div class="card-name">谷子</div>
+        <div class="card-tag">二次元 · 周边</div>
+        <div class="card-desc">二次元周边产品的昵称，源自英语"Goods"的谐音，圈层文化走向大众。</div>
+        <div class="card-story"><strong>来源：</strong>2025年二次元文化全面爆发，小红书相关话题浏览量突破100亿，国内IP经济腾飞的缩影。</div>
+        <div class="data-chip">🔥 话题 53.9亿（国谷）</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">小红书发布《二次元创作趋势报告》：平台二次元兴趣人群达1.37亿，国谷话题浏览量53.9亿，内容同比增175%，跃升第三大垂类。</div>
+          <a class="case-link" href="https://finance.sina.com.cn/roll/2025-09-09/doc-infpwzqk0345042.shtml" target="_blank">新浪财经｜小红书《二次元创作趋势报告》</a>
+        </div>
+      </div>
+
+      <!-- 数字游民 -->
+      <div class="word-card" style="--c:#f97316;--tag-bg:rgba(249,115,22,.1);--tag-c:#f97316;">
+        <div class="card-dot"></div>
+        <div class="card-name">数字游民</div>
+        <div class="card-tag">远程办公 · 新生活</div>
+        <div class="card-desc">远程办公、边旅行边工作的新型生活方式，打破工作与地点的绑定。</div>
+        <div class="card-story"><strong>来源：</strong>疫情后工作方式变革，小红书数字游民相关笔记超50万篇，成为2025年主流生活标签。</div>
+        <div class="data-chip">📝 笔记 50万+</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">2025年小红书站内超3000个细分兴趣圈层自然生长，数字游民成为最活跃社群之一；Y2K创作者@碳酸饮料拜拜半年粉丝增50万+，蒲公英收入翻倍。</div>
+          <a class="case-link" href="https://www.yunyingpai.com/news/1058614.html" target="_blank">运营派｜2025这一年，我们在小红书看见了这些内容</a>
+        </div>
+      </div>
+
+      <!-- 具身智能 -->
+      <div class="word-card" style="--c:#38bdf8;--tag-bg:rgba(56,189,248,.1);--tag-c:#38bdf8;">
+        <div class="card-dot"></div>
+        <div class="card-name">具身智能</div>
+        <div class="card-tag">AI · 机器人</div>
+        <div class="card-desc">能与物理世界交互的AI机器人技术，标志AI从虚拟世界走向实体。</div>
+        <div class="card-story"><strong>来源：</strong>被《咬文嚼字》评为2025年度十大流行语，小红书科技类内容增长156%，人形机器人爆发之年。</div>
+        <div class="data-chip">🤖 科技内容 +156%</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">2025年春晚，宇树科技16台H1人形机器人以全AI驱动登台演绎《秧BOT》，"宇树机器人跳舞"相关话题从小红书爆发破圈，成为年度科技事件。</div>
+          <a class="case-link" href="https://news.qq.com/rain/a/20250130A03ARO00" target="_blank">腾讯新闻｜宇树科技机器人抢走春晚风头</a>
+        </div>
+      </div>
+
+      <!-- 赛博对账 -->
+      <div class="word-card" style="--c:#a78bfa;--tag-bg:rgba(167,139,250,.1);--tag-c:#a78bfa;">
+        <div class="card-dot"></div>
+        <div class="card-name">赛博对账</div>
+        <div class="card-tag">消费降级 · 理性</div>
+        <div class="card-desc">通过数字化手段核对消费记录，消费降级背景下年轻人的理性消费方式。</div>
+        <div class="card-story"><strong>来源：</strong>经济压力下精打细算成潮流，小红书相关笔记增长230%，"买得少但买得准"成新理念。</div>
+        <div class="data-chip">💰 笔记增长 230%</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">千瓜数据报告显示：以"活人感、生命力"为代表的真实消费内容，种草笔记数与预估互动量同比增长340%+，赛博对账成理性消费新风向。</div>
+          <a class="case-link" href="https://www.qian-gua.com/blog/detail/3055.html" target="_blank">千瓜数据｜满级"活人感"掀起小红书内容热潮</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══ 微博 ══ -->
+  <div id="wb">
+    <div class="platform-header">
+      <div>
+        <div class="platform-tag" style="background:rgba(255,102,0,.12);color:#ff6600;">🔴 WEIBO</div>
+        <div class="platform-title">微博<br>年度热词</div>
+      </div>
+      <div class="platform-bg-text" style="color:#ff6600;">WB</div>
+    </div>
+
+    <div class="words-grid">
+      <!-- 赛博（特色卡片） -->
+      <div class="word-card featured" style="--c:#ff6600;--tag-bg:rgba(255,102,0,.1);--tag-c:#ff6600;--stat-bg:rgba(255,102,0,.08);--stat-border:rgba(255,102,0,.2);">
+        <div class="featured-inner">
+          <div class="main-content">
+            <div class="card-dot"></div>
+            <div class="card-name">赛博 ⭐ 年度关键词</div>
+            <div class="card-tag">AI元年 · 数字化</div>
+            <div class="card-desc">数字化、智能化的代名词，体现AI时代全方位的社会变革特征。</div>
+            <div class="card-story"><strong>来源：</strong>微博2025年度关键词，1.5亿条博文提及，反映"AI元年"社会数字化变革。衍生出"赛博搭子""赛博闺蜜"等系列新词。</div>
+            <div class="case-block">
+              <div class="case-label">代表案例</div>
+              <div class="case-text">2025年12月8日微博官方发布年度关键词，1.5亿条博文提及"赛博XX"；"赛博搭子/闺蜜"等关系类词汇被提及7200万次，"不基础"被提及6.8亿次。</div>
+              <a class="case-link" href="https://www.ithome.com/0/903/433.htm" target="_blank">IT之家｜2025微博年度关键词出炉：1.5亿条博文提到"赛博"</a>
+            </div>
+          </div>
+          <div class="featured-stat">
+            <div class="featured-stat-num">1.5亿</div>
+            <div class="featured-stat-sub">博文提及量</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 赛博搭子 -->
+      <div class="word-card" style="--c:#ffaa44;--tag-bg:rgba(255,170,68,.1);--tag-c:#ffaa44;">
+        <div class="card-dot"></div>
+        <div class="card-name">赛博搭子</div>
+        <div class="card-tag">网络社交 · 伙伴</div>
+        <div class="card-desc">通过网络平台结识的虚拟伙伴关系，线上社交成为主流的产物。</div>
+        <div class="card-story"><strong>来源：</strong>后疫情时代社交方式改变，相关话题阅读量超80亿。</div>
+        <div class="data-chip">💬 话题 7200万次（含赛博闺蜜）</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">微博年度报告：AI成为随叫随到的"赛博搭子"，为迷茫开出安慰剂；评论区化身"赛博许愿池"，孤独感催生虚拟陪伴新需求。</div>
+          <a class="case-link" href="https://news.bjd.com.cn/2025/12/08/11450174.shtml" target="_blank">京报网｜2025微博年度关键词揭晓</a>
+        </div>
+      </div>
+
+      <!-- 不基础 -->
+      <div class="word-card" style="--c:#fbbf24;--tag-bg:rgba(251,191,36,.1);--tag-c:#fbbf24;">
+        <div class="card-dot"></div>
+        <div class="card-name">不基础</div>
+        <div class="card-tag">网络反讽 · 吐槽</div>
+        <div class="card-desc">反讽用语，嘲笑低级错误或不专业行为，源自微博评论区文化。</div>
+        <div class="card-story"><strong>来源：</strong>因某热点事件被广泛传播，成为批评不专业行为的流行表达，被提及6.8亿次。</div>
+        <div class="data-chip">🔥 被提及 6.8亿次</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">微博官方数据：2025年"不基础"等流行语被提及6.8亿次，成为全年最高频吐槽词；多个品牌公关翻车事件中被大量引用。</div>
+          <a class="case-link" href="https://www.sohu.com/a/963180601_121123872" target="_blank">搜狐｜2025微博年度关键词出炉：赛博</a>
+        </div>
+      </div>
+
+      <!-- 韧性 -->
+      <div class="word-card" style="--c:#4ade80;--tag-bg:rgba(74,222,128,.1);--tag-c:#4ade80;">
+        <div class="card-dot"></div>
+        <div class="card-name">韧性</div>
+        <div class="card-tag">精神品质 · 复原力</div>
+        <div class="card-desc">面对困难不放弃、自我修复的能力，《咬文嚼字》年度十大流行语。</div>
+        <div class="card-story"><strong>来源：</strong>反映疫情后时代对心理韧性的追求，话题讨论量超30亿。</div>
+        <div class="data-chip">💪 话题 30亿+</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">《咬文嚼字》编辑部评选2025年十大流行语，"韧性"与"具身智能""苏超""谷子"等同列，折射出国人面对不确定性的集体心理状态。</div>
+          <a class="case-link" href="https://news.qq.com/rain/a/20251209A0001100" target="_blank">腾讯新闻｜2025微博年度关键词：赛博</a>
+        </div>
+      </div>
+
+      <!-- 活人感（微博） -->
+      <div class="word-card" style="--c:#38bdf8;--tag-bg:rgba(56,189,248,.1);--tag-c:#38bdf8;">
+        <div class="card-dot"></div>
+        <div class="card-name">活人感</div>
+        <div class="card-tag">真实性 · 跨平台</div>
+        <div class="card-desc">与小红书同义的跨平台热词，微博用户同样对AI生成内容保持警惕。</div>
+        <div class="card-story"><strong>来源：</strong>跨平台热词，微博相关话题讨论量超100亿，体现真实互动的价值。</div>
+        <div class="data-chip">🌐 讨论量 100亿+</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">36氪报道：抖音、小红书、微博均在培养"活人感"生态；品牌去"精修滤镜"策略兴起，素人真实内容互动率比专业PGC高出3倍以上。</div>
+          <a class="case-link" href="https://www.36kr.com/p/3362533878106117" target="_blank">36氪｜都在玩的"活人感"，藏着品牌破圈的秘诀</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══ 抖音 ══ -->
+  <div id="dy">
+    <div class="platform-header">
+      <div>
+        <div class="platform-tag" style="background:rgba(167,139,250,.12);color:#a78bfa;">⚫ DOUYIN</div>
+        <div class="platform-title">抖音<br>年度热词</div>
+      </div>
+      <div class="platform-bg-text" style="color:#a78bfa;">DY</div>
+    </div>
+
+    <div class="words-grid">
+      <!-- DeepSeek（特色卡片） -->
+      <div class="word-card featured" style="--c:#a78bfa;--tag-bg:rgba(167,139,250,.1);--tag-c:#a78bfa;--stat-bg:rgba(167,139,250,.08);--stat-border:rgba(167,139,250,.2);">
+        <div class="featured-inner">
+          <div class="main-content">
+            <div class="card-dot"></div>
+            <div class="card-name">DeepSeek（深度求索）⭐</div>
+            <div class="card-tag">国产AI · 科技突破</div>
+            <div class="card-desc">中国自主研发的大型语言模型，2025年最重要的科技事件之一，成为"国货之光"的代表。</div>
+            <div class="card-story"><strong>来源：</strong>2025年中国AI技术重大突破，抖音相关视频播放量超500亿，引发全球科技界关注。</div>
+            <div class="case-block">
+              <div class="case-label">代表案例</div>
+              <div class="case-text">抖音2025年度十大热点事件第一位：DeepSeek模型爆火。近30天内抖音、快手等7大平台相关创作内容大量涌现，第一批抓住DeepSeek热点的博主实现播放量爆发式增长。</div>
+              <a class="case-link" href="https://news.qq.com/rain/a/20250223A06RDV00" target="_blank">腾讯新闻｜第一批抓住DeepSeek热点的博主，都做对了什么？</a>
+            </div>
+          </div>
+          <div class="featured-stat">
+            <div class="featured-stat-num">500亿</div>
+            <div class="featured-stat-sub">视频播放量</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 敬自己一杯 -->
+      <div class="word-card" style="--c:#e879f9;--tag-bg:rgba(232,121,249,.1);--tag-c:#e879f9;">
+        <div class="card-dot"></div>
+        <div class="card-name">敬自己一杯</div>
+        <div class="card-tag">自我鼓励 · 情绪</div>
+        <div class="card-desc">自我鼓励和肯定，为努力奋斗的自己干杯，年轻人自我关怀的情感出口。</div>
+        <div class="card-story"><strong>来源：</strong>抖音情感类视频爆发，话题播放量超300亿，成为年度热门BGM的核心词汇。</div>
+        <div class="data-chip">🍷 播放量 300亿+</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">歌曲《第一杯敬自己》在抖音爆火，"落地一声啼，苦字刻心底"引发无数打工人共鸣，相关二创视频铺满平台，自我鼓励成2025年情感主旋律。</div>
+          <a class="case-link" href="https://www.douyin.com/search/%E3%80%8A%E7%AC%AC%E4%B8%80%E6%9D%AF%E6%95%AC%E8%87%AA%E5%B7%B1%E3%80%8B%E7%9A%84%E5%AE%8C%E6%95%B4%E6%AD%8C%E8%AF%8D" target="_blank">抖音｜《第一杯敬自己》搜索页</a>
+        </div>
+      </div>
+
+      <!-- 助我破鼎 -->
+      <div class="word-card" style="--c:#f97316;--tag-bg:rgba(249,115,22,.1);--tag-c:#f97316;">
+        <div class="card-dot"></div>
+        <div class="card-name">助我破鼎</div>
+        <div class="card-tag">方言流行 · 励志</div>
+        <div class="card-desc">"打破瓶颈、突破极限"的方言励志用语，2025年最具力量感的网络热词。</div>
+        <div class="card-story"><strong>来源：</strong>源自南方方言，被抖音博主引用后爆火，话题播放量超200亿。</div>
+        <div class="data-chip">🔥 播放量 200亿+</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">抖音2025年度热点榜单收录，与DeepSeek、苏超、国漫出海等并列十大热点事件，方言词汇破圈成为年轻人励志文化的缩影。</div>
+          <a class="case-link" href="https://so.douyin.com/s?keyword=2025%E7%83%AD%E9%97%A8%E8%AF%9D%E9%A2%98%E7%83%AD%E7%82%B9%E6%A6%9C" target="_blank">抖音搜索｜2025热门话题热点榜</a>
+        </div>
+      </div>
+
+      <!-- 情绪价值 -->
+      <div class="word-card" style="--c:#ec4899;--tag-bg:rgba(236,72,153,.1);--tag-c:#ec4899;">
+        <div class="card-dot"></div>
+        <div class="card-name">情绪价值</div>
+        <div class="card-tag">心理学 · 情感需求</div>
+        <div class="card-desc">给他人带来积极情绪体验的能力，心理学术语流行化，当代人重视情感需求的体现。</div>
+        <div class="card-story"><strong>来源：</strong>抖音情感类内容占比40%，情绪价值成为衡量关系质量的核心标准。</div>
+        <div class="data-chip">❤️ 情感内容占比 40%</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">2025年抖音年度报告显示，情感陪伴类内容爆发，"高情绪价值"博主粉丝增速是普通博主的2.3倍；品牌营销也全面转向"情绪消费"策略。</div>
+          <a class="case-link" href="https://so.douyin.com/s?keyword=2025%E7%83%AD%E9%97%A8%E8%AF%9D%E9%A2%98%E7%83%AD%E7%82%B9%E6%A6%9C" target="_blank">抖音搜索｜情绪价值相关话题</a>
+        </div>
+      </div>
+
+      <!-- 千百次练习 -->
+      <div class="word-card" style="--c:#fbbf24;--tag-bg:rgba(251,191,36,.1);--tag-c:#fbbf24;">
+        <div class="card-dot"></div>
+        <div class="card-name">千百次练习只为这一刻</div>
+        <div class="card-tag">励志 · 坚持</div>
+        <div class="card-desc">强调坚持和努力，致敬付出与成功，年轻人奋斗的年度座右铭。</div>
+        <div class="card-story"><strong>来源：</strong>年度最火爆激励语，播放量超800亿，成为2025年最具共鸣的励志表达。</div>
+        <div class="data-chip">🏆 播放量 800亿+</div>
+        <div class="case-block">
+          <div class="case-label">代表案例</div>
+          <div class="case-text">抖音运动、职场、学习等多垂类博主广泛引用，体育赛事、考试冲刺视频中频繁出现；多个品牌将其作为2025年TVC核心文案，引发全民共鸣。</div>
+          <a class="case-link" href="https://so.douyin.com/s?keyword=2025%E7%83%AD%E9%97%A8%E8%AF%9D%E9%A2%98%E7%83%AD%E7%82%B9%E6%A6%9C" target="_blank">抖音搜索｜千百次练习只为这一刻</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══ 趋势洞察 ══ -->
+  <section class="section" id="trends">
+    <div class="section-label">TREND ANALYSIS</div>
+    <h2 class="section-title">2025年度热词<br>六大趋势洞察</h2>
+    <p class="section-desc">基于15个热词的语义分析与社会背景研究</p>
+
+    <div class="trends-grid">
+      <div class="trend-card" style="border-top:2px solid #a78bfa;">
+        <div class="tc-num">01</div>
+        <div class="tc-icon">🤖</div>
+        <div class="tc-title">AI技术破圈</div>
+        <div class="tc-kws">
+          <span class="tc-kw">具身智能</span>
+          <span class="tc-kw">DeepSeek</span>
+          <span class="tc-kw">赛博</span>
+        </div>
+        <div class="tc-desc">2025年AI技术从实验室走向日常生活，中国自主AI崛起，"AI元年"概念深入人心，技术词汇大众化。</div>
+      </div>
+      <div class="trend-card" style="border-top:2px solid #ff6600;">
+        <div class="tc-num">02</div>
+        <div class="tc-icon">💻</div>
+        <div class="tc-title">数字化生活方式</div>
+        <div class="tc-kws">
+          <span class="tc-kw">数字游民</span>
+          <span class="tc-kw">赛博对账</span>
+          <span class="tc-kw">赛博搭子</span>
+        </div>
+        <div class="tc-desc">工作、社交、消费全面数字化，新一代年轻人主动拥抱数字生活，构建线上生活方式系统。</div>
+      </div>
+      <div class="trend-card" style="border-top:2px solid #ff2442;">
+        <div class="tc-num">03</div>
+        <div class="tc-icon">❤️</div>
+        <div class="tc-title">情感价值回归</div>
+        <div class="tc-kws">
+          <span class="tc-kw">情绪价值</span>
+          <span class="tc-kw">活人感</span>
+          <span class="tc-kw">敬自己一杯</span>
+        </div>
+        <div class="tc-desc">AI时代反而更强调真实情感，用户对人与人之间情感价值的重视程度创新高，"真实"成为稀缺品。</div>
+      </div>
+      <div class="trend-card" style="border-top:2px solid #4ade80;">
+        <div class="tc-num">04</div>
+        <div class="tc-icon">💪</div>
+        <div class="tc-title">精神内核强韧化</div>
+        <div class="tc-kws">
+          <span class="tc-kw">韧性</span>
+          <span class="tc-kw">助我破鼎</span>
+          <span class="tc-kw">千百次练习</span>
+        </div>
+        <div class="tc-desc">不确定时代下，年轻人展现出超强的心理韧性，励志词汇的流行折射出自我驱动文化的崛起。</div>
+      </div>
+      <div class="trend-card" style="border-top:2px solid #fbbf24;">
+        <div class="tc-num">05</div>
+        <div class="tc-icon">🎮</div>
+        <div class="tc-title">亚文化主流化</div>
+        <div class="tc-kws">
+          <span class="tc-kw">谷子</span>
+          <span class="tc-kw">二次元</span>
+          <span class="tc-kw">不基础</span>
+        </div>
+        <div class="tc-desc">二次元、圈层文化强势破圈，从小众走向大众，IP经济持续爆发，亚文化话语权显著提升。</div>
+      </div>
+      <div class="trend-card" style="border-top:2px solid #38bdf8;">
+        <div class="tc-num">06</div>
+        <div class="tc-icon">💰</div>
+        <div class="tc-title">理性消费觉醒</div>
+        <div class="tc-kws">
+          <span class="tc-kw">赛博对账</span>
+          <span class="tc-kw">消费降级</span>
+          <span class="tc-kw">精打细算</span>
+        </div>
+        <div class="tc-desc">经济压力推动消费理性化，年轻人从盲目消费转向精准消费，"买得值"成为新消费共识。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <div class="divider"></div>
+  <footer>
+    <div class="footer">
+      <div class="footer-left">SOCIAL TRENDS 2025</div>
+      <div class="footer-right">数据来源：《咬文嚼字》/ 微博年度报告 / 各平台公开数据 · 制作于 2026</div>
+    </div>
+  </footer>
+
+</div><!-- /main -->
+
+<!-- Toast 提示 -->
+<div class="toast" id="toast">✅ 链接已复制，快去分享吧！</div>
+
+<!-- 回顶按钮 -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // 滚动到指定位置（兼容 file:// 协议）
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const navH = 60; // 顶部导航高度
+    const top = el.getBoundingClientRect().top + window.pageYOffset - navH;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  // 手机菜单
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  // 分享功能
+  function sharePage() {
+    const url = window.location.href;
+    const title = '2025年社交平台热词年度汇总 | 小红书·微博·抖音';
+    
+    // 优先用原生分享 API（手机端）
+    if (navigator.share) {
+      navigator.share({
+        title: title,
+        text: '15个2025年度社交平台热词深度解析，含真实案例与数据来源',
+        url: url
+      }).catch(() => copyLink(url));
+    } else {
+      copyLink(url);
+    }
+  }
+
+  function copyLink(url) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => showToast());
+    } else {
+      // 降级方案
+      const inp = document.createElement('input');
+      inp.value = url;
+      document.body.appendChild(inp);
+      inp.select();
+      document.execCommand('copy');
+      document.body.removeChild(inp);
+      showToast();
+    }
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // 回顶按钮
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('backTop');
+    if (window.scrollY > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+
+  // 进度条动画（进入视口时触发）
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.w;
+      }
+    });
+  }, {threshold: 0.2});
+
+  document.querySelectorAll('.bar-fill').forEach(bar => {
+    const w = bar.style.width;
+    bar.dataset.w = w;
+    bar.style.width = '0';
+    observer.observe(bar);
+  });
+</script>
+</body>
+</html>
